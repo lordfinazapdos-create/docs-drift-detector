@@ -1,0 +1,41 @@
+version: 1
+silent_when_clean: true
+fail_on_drift: false
+
+ignore:
+  - "**/*.test.ts"
+  - "**/*.spec.ts"
+  - "dist/**"
+  - "node_modules/**"
+
+rules:
+  - id: env-and-config
+    watch:
+      - ".env.example"
+      - "src/config/**"
+    docs:
+      - "README.md"
+      - "docs/RUNBOOK.md"
+    focus: "Environment variables, default ports, required secrets, and startup flags"
+    severity: high
+
+  - id: api-routes
+    watch:
+      - "src/api/**"
+      - "src/routes/**"
+    docs:
+      - "docs/api-sop.md"
+      - "README.md"
+    focus: "HTTP methods, route paths, auth headers, rate limits, and status codes"
+    severity: high
+
+  - id: deploy-and-infra
+    watch:
+      - "Dockerfile"
+      - "docker-compose*.yml"
+      - "wrangler.toml"
+      - ".github/workflows/**"
+    docs:
+      - "docs/RUNBOOK.md"
+    focus: "Deployment commands, rollback procedures, healthcheck endpoints, and CI secrets"
+    severity: medium

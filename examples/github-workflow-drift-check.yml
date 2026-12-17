@@ -1,0 +1,28 @@
+name: Docs & SOP Drift Detector
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  drift-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect SOP & Docs Drift (0 tokens when clean)
+        uses: lordfinazapdos-create/docs-drift-detector@main
+        with:
+          config_path: .driftmap.yml
+          provider: openai # openai | gemini | anthropic | heuristic
+          api_key: ${{ secrets.OPENAI_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          post_mode: review
+          fail_on_drift: 'false'

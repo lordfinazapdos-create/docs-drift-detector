@@ -1,0 +1,28 @@
+{
+  "name": "docs-drift-detector",
+  "version": "1.0.0",
+  "description": "Zero-infra BYOK GitHub Action & CLI that detects documentation and SOP drift on Pull Requests and posts 1-click GitHub suggestion blocks.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.mjs",
+  "bin": {
+    "drift-detect": "./dist/index.mjs"
+  },
+  "scripts": {
+    "build": "bun build src/cli.ts --outfile dist/index.mjs --target node --format esm --minify-whitespace",
+    "test": "bun test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lordfinazapdos-create/docs-drift-detector.git"
+  },
+  "keywords": [
+    "github-action",
+    "documentation",
+    "sop",
+    "runbook",
+    "drift-detection",
+    "byok",
+    "devops"
+  ]
+}

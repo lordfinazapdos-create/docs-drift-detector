@@ -1,0 +1,9 @@
+node_modules/
+pack-29/
+scripts/generate-pack29.ts
+scripts/package-pack29.ts
+*.zip
+.env
+.env.*
+!.env.example
+.DS_Store

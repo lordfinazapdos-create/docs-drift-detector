@@ -1,0 +1,54 @@
+name: 'Docs & SOP Drift Detector (BYOK)'
+description: 'Zero-infra PR guard that maps code diffs to Markdown SOPs/Runbooks via .driftmap.yml and posts 1-click GitHub suggestion blocks.'
+author: 'OpenBot / Luís Soares'
+branding:
+  icon: 'book-open'
+  color: 'blue'
+
+inputs:
+  config_path:
+    description: 'Path to the .driftmap.yml mapping file.'
+    required: false
+    default: '.driftmap.yml'
+  provider:
+    description: 'LLM provider: openai, gemini, anthropic, or heuristic (0-token deterministic fallback).'
+    required: false
+    default: 'openai'
+  model:
+    description: 'Model override (defaults: gpt-4o-mini, gemini-2.5-flash, claude-3-5-haiku-latest).'
+    required: false
+    default: ''
+  api_key:
+    description: 'BYOK LLM API key (only used when deterministic filter finds impacted docs).'
+    required: false
+    default: ''
+  api_base_url:
+    description: 'Optional OpenAI-compatible base URL (OpenRouter, Groq, local proxy).'
+    required: false
+    default: ''
+  github_token:
+    description: 'GitHub token with pull-requests:write permission to post PR comments/reviews.'
+    required: false
+    default: ${{ github.token }}
+  post_mode:
+    description: 'Where to post results: review (inline 1-click suggestion + summary), comment (PR comment), or stdout.'
+    required: false
+    default: 'review'
+  fail_on_drift:
+    description: 'Exit with code 1 when high-confidence documentation drift is detected.'
+    required: false
+    default: 'false'
+
+outputs:
+  impacted_rules:
+    description: 'Number of .driftmap.yml rules triggered by the PR diff.'
+  drift_count:
+    description: 'Number of actionable documentation drift findings.'
+  tokens_used:
+    description: 'Total LLM tokens used (0 when deterministic filter passes cleanly).'
+  report_markdown:
+    description: 'Rendered Markdown drift report.'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.mjs'
